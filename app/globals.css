@@ -1,0 +1,224 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+/* Классы dark:* никогда не включаются от системной темы. */
+@custom-variant dark (&:where(.never-dark *));
+
+/* «Широкая» раскладка в две колонки. При крупном тексте (150–200 %) сайт остаётся в одной колонке. */
+@custom-variant wide {
+  @media (min-width: 900px), (min-width: 640px) and (max-height: 540px) {
+    html:not([data-text="150"], [data-text="200"]) & { @slot; }
+  }
+}
+
+@theme {
+  --color-*: initial;
+  --color-sky: #87d8ff;
+  --color-sky-light: #ddf5ff;
+  --color-spring: #78c960;
+  --color-lime: #b8e986;
+  --color-mint: #a8e6cf;
+  --color-sun: #ffd354;
+  --color-coral: #ff715b;
+  --color-peach: #ffb882;
+  --color-pink: #ffb7ce;
+  --color-cream: #fffaee;
+  --color-ink: #153f37;
+  --color-white: #ffffff;
+  --color-brand: #11654f;
+
+  --font-display: var(--font-shantell), "Trebuchet MS", sans-serif;
+  --font-body: var(--font-nunito), "Trebuchet MS", sans-serif;
+
+  /* --ts — множитель текста из панели для слабовидящих. */
+  --text-xs: calc(0.8125rem * var(--ts));
+  --text-sm: calc(0.9375rem * var(--ts));
+  --text-base: calc(clamp(1rem, 0.94rem + 0.2vw, 1.125rem) * var(--ts));
+  --text-lg: calc(clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem) * var(--ts));
+  --text-xl: calc(clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem) * var(--ts));
+  --text-2xl: calc(clamp(1.45rem, min(1.1rem + 1.3vw, 4.4svh), 2.1rem) * var(--ts));
+  --text-3xl: calc(clamp(1.8rem, min(1.3rem + 2vw, 6svh), 2.9rem) * var(--ts));
+}
+
+:root {
+  --ts: 1;
+  --hh: calc(clamp(3.4rem, 8svh, 4.25rem) + env(safe-area-inset-top));
+  color-scheme: light only;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--hh);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: #ddf5ff;
+}
+html[data-pending] body { visibility: hidden; }
+
+body {
+  margin: 0;
+  background: #ddf5ff;
+  color: #153f37;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+main { overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; }
+p { text-wrap: pretty; }
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #153f37; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+section:focus { outline: none; }
+
+@layer components {
+  .wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: max(1.1rem, env(safe-area-inset-left)) max(1.1rem, env(safe-area-inset-right)); position: relative; }
+
+  /* Раздел: на компьютере занимает примерно экран под шапкой и растёт вместе с содержимым. */
+  .sec { position: relative; padding-block: clamp(1.6rem, 4.4svh, 3rem) clamp(3.4rem, 9svh, 5.4rem); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .edge { position: absolute; inset-inline: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(20px, 3.2vw, 46px); pointer-events: none; filter: drop-shadow(0 -3px 3px rgb(14 58 52 / 0.14)); }
+  .deco { position: absolute; pointer-events: none; user-select: none; }
+  .art { display: block; height: auto; user-select: none; }
+
+  .shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; filter: drop-shadow(0 5px 6px rgb(14 58 52 / 0.18)); }
+
+  /* Кнопки в форме листа */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; min-height: 3rem; padding: 0.6em 1.35em;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); line-height: 1.15; text-align: center;
+    border-radius: 1.7em 0.75em 1.7em 0.75em; transition: transform 0.18s ease-out, background-color 0.18s ease-out;
+    box-shadow: 0 4px 0 rgb(14 58 52 / 0.22), 0 8px 14px rgb(14 58 52 / 0.14);
+  }
+  .btn svg { width: 1.2em; height: 1.2em; flex: none; }
+  .btn:hover { transform: translateY(-2px) scale(1.015); }
+  .btn:active { transform: translateY(2px); }
+  .btn-main { background: #11654f; color: #fff; }
+  .btn-main:hover { background: #0d5341; }
+  .btn-light { background: #fffaee; color: #153f37; }
+  .btn-light:hover { background: #fff; }
+  .btn-sun { background: #ffd354; color: #153f37; }
+  .btn-sun:hover { background: #ffdf82; }
+
+  /* Ряд кнопок: на телефоне компактнее, чтобы две помещались рядом. */
+  .btn-row .btn { font-size: calc(clamp(0.9rem, 0.78rem + 0.5vw, 1rem) * var(--ts)); padding-inline: clamp(0.8em, 2vw, 1.05em); }
+
+  .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 1rem 0.5rem 1rem 0.5rem; transition: background-color 0.18s; }
+
+  /* Наклейка-слово «Көктем» */
+  .sticker { display: inline-block; white-space: nowrap; letter-spacing: 0.01em; paint-order: stroke fill; -webkit-text-stroke: 0.16em #fff; filter: drop-shadow(0 0.045em 0.02em rgb(14 58 52 / 0.28)); }
+  .sticker > span { display: inline-block; }
+
+  .leaf-list > li { position: relative; padding-left: 1.75em; }
+  .leaf-list > li::before { content: ""; position: absolute; left: 0.1em; top: 0.34em; width: 0.95em; height: 0.95em; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #78c960 50%, #4fa64a 50%); }
+
+  /* Тетрадь */
+  .notebook { position: relative; background-color: #fffaee; background-image: repeating-linear-gradient(transparent 0 1.95rem, rgb(135 216 255 / 0.35) 1.95rem 2rem); border-radius: 0.5rem 1.8rem 1.8rem 0.5rem; box-shadow: 0 4px 0 #f0dfb6, 0 8px 0 #fff4d8, 0 9px 0 #e7d3a4, 0 18px 22px rgb(14 58 52 / 0.2); }
+  .spiral { position: absolute; left: -0.55rem; top: 1rem; bottom: 1rem; width: 26px; }
+  .spiral::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='32'%3E%3Ccircle cx='20' cy='16' r='4' fill='%23153F37' opacity='.55'/%3E%3Cpath d='M20 16C14 4 1 6 2 15s13 9 18 1' fill='none' stroke='%2311654F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat round; background-size: 26px 32px; }
+  .bookmark { transition: transform 0.18s ease-out; border-radius: 1.1rem 0.5rem 0 0; }
+
+  .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease-out; }
+  .faq-body[data-open="true"] { grid-template-rows: 1fr; }
+  .faq-body > div { overflow: hidden; visibility: hidden; transition: visibility 0.22s; }
+  .faq-body[data-open="true"] > div { visibility: visible; }
+
+  /* Альбом: ширина ряда вычисляется из пропорций снимков, поэтому фото не обрезаются и сетка не выше --gh. */
+  .album { --gh: clamp(15rem, 52svh, 30rem); width: min(100%, calc(var(--gh) * var(--k))); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .album-row { display: flex; align-items: flex-start; gap: 0.8rem; }
+
+  dialog { margin: auto; padding: 0; border: 0; color: #153f37; background: transparent; max-width: none; max-height: none; color-scheme: light only; }
+  dialog::backdrop { background: rgb(14 58 52 / 0.55); }
+  dialog[open] { animation: pop 0.2s ease-out; }
+}
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+
+@media (min-width: 900px) and (max-height: 1000px) {
+  html:not([data-text="150"], [data-text="200"]) .sec { min-height: min(calc(100svh - var(--hh)), 54rem); }
+}
+@media (min-width: 900px) and (min-height: 1001px) {
+  html:not([data-text="150"], [data-text="200"]) .sec { min-height: 50rem; }
+}
+/* Главный экран занимает всю видимую область под шапкой. */
+@media (min-width: 900px) and (orientation: landscape) {
+  html:not([data-text="150"], [data-text="200"]) .hero-sec { min-height: min(calc(100svh - var(--hh)), 66rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* ================= Версия для слабовидящих ================= */
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] :is(*, ::before, ::after) { animation: none !important; transition: none !important; }
+
+html[data-line="1"] body :is(p, li, a, button, dd, dt, h1, h2, h3, span, legend) { line-height: 1.8 !important; }
+html[data-line="2"] body :is(p, li, a, button, dd, dt, h1, h2, h3, span, legend) { line-height: 2.2 !important; }
+html[data-letter="1"] body * { letter-spacing: 0.06em !important; }
+html[data-letter="2"] body * { letter-spacing: 0.12em !important; }
+
+html[data-images="gray"] :is(img, video, .shape, .edge) { filter: grayscale(1) !important; }
+html[data-images="hidden"] :is(img, video, .art-box) { display: none !important; }
+html[data-images="hidden"] .photo-label { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; margin: 0 !important; padding: 1.5rem 0.75rem; white-space: normal !important; }
+
+html[data-scheme] { --bg: #fff; --fg: #000; background: var(--bg); }
+html[data-scheme="wb"] { --bg: #000; --fg: #fff; }
+html[data-scheme="blue"] { --bg: #cfeaff; --fg: #062a5c; }
+html[data-scheme] :is(.shape, .edge, .scenery, .deco, .spiral) { display: none !important; }
+html[data-scheme] body, html[data-scheme] body *:not(img, video, svg, svg *) { background-color: var(--bg) !important; background-image: none !important; color: var(--fg) !important; border-color: var(--fg) !important; box-shadow: none !important; text-shadow: none !important; }
+html[data-scheme] .sticker { -webkit-text-stroke: 0; filter: none; }
+html[data-scheme] :is(.btn, .icon-btn, .framed, .notebook, .bookmark, .panel) { border: 2px solid var(--fg) !important; }
+html[data-scheme] .sec, html[data-scheme] footer { border-top: 2px solid var(--fg); }
+html[data-scheme] header { border-bottom: 2px solid var(--fg); }
+html[data-scheme] main a:not(.btn), html[data-scheme] footer a { text-decoration: underline; }
+html[data-scheme] :is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"], .btn-main) { background-color: var(--fg) !important; color: var(--bg) !important; }
+html[data-scheme] :is([aria-pressed="true"], [aria-selected="true"], .btn-main) * { background-color: transparent !important; color: var(--bg) !important; }
+html[data-scheme] .leaf-list > li::before { background: var(--fg) !important; }
+html[data-scheme] :focus-visible { outline-color: var(--fg); outline-width: 4px; }
+html[data-scheme] dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+html:is([data-text="150"], [data-text="200"]) .deco { display: none; }
+@media (max-height: 540px) { .deco { display: none !important; } }
+@media (max-width: 639px) { .sec { padding-block: 1.3rem clamp(2.6rem, 6svh, 3.4rem); } }
+
+/* Полное меню — только когда все пункты помещаются в одну строку. */
+.nav-full { display: none; }
+@media (min-width: 1080px) {
+  html:not([data-text], [data-letter]) .nav-full { display: block; }
+  html:not([data-text], [data-letter]) .nav-burger { display: none; }
+}
+
+/* Сцена главного экрана: ширина подбирается по высоте экрана. */
+.hero-scene { width: min(100%, 27rem, 50svh); min-width: 13rem; }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 540px) {
+  html:not([data-text="150"], [data-text="200"]) .hero-scene { width: min(108%, calc((100svh - var(--hh)) * 0.94), 43rem); }
+}
+.cloud-mask { filter: drop-shadow(0 6px 7px rgb(14 58 52 / 0.25)); }
+.cloud-mask > * { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' preserveAspectRatio='none'%3E%3Cpath d='M12,78C2,76 -1,64 4,55C-2,44 2,30 11,28C10,14 24,6 34,11C42,-1 60,-1 67,9C80,3 93,13 90,27C100,32 102,46 96,55C101,65 97,76 87,78Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.arch-mask { clip-path: ellipse(68% 100% at 50% 100%); }
+.arch-frame { border-radius: 46% 46% 1.6rem 1.6rem / 38% 38% 1.6rem 1.6rem; }
+/* При крупном тексте иллюстрация встаёт над описанием. */
+html:is([data-text="150"], [data-text="200"]) .big-stack { grid-template-columns: 1fr; }
+html:is([data-text="150"], [data-text="200"]) .big-stack .art-box { max-width: 12rem; }
+html:is([data-text="150"], [data-text="200"]) .facts > li { flex: 1 1 calc(8rem * var(--ts)); }
+@media (max-width: 639px) {
+  html[data-text] header .logo-word { display: none; }
+  html[data-text="125"] .facts > li { flex-basis: 40%; }
+  html[data-text] .tabs { grid-template-columns: 1fr; padding-inline: 0; }
+  html[data-text] .bookmark { border-radius: 1.1rem 0.5rem 1.1rem 0.5rem; height: auto; }
+}
+html[data-letter] .bookmark, html[data-text] .btn { overflow-wrap: anywhere; }
+
+/* На узких экранах и без того крупные заголовки растут до 150 %, чтобы длинные слова не разрывались. */
+@media (max-width: 479px) {
+  html[data-text="200"] :is(h1, h2, h3) { --ts: 1.5; }
+  html[data-text="200"] h1 > span:last-child { font-size: calc(1.45rem * 1.5); }
+  html[data-text="200"] :is(h2.text-3xl, h3.text-3xl) { font-size: calc(1.8rem * 1.5); }
+  html[data-text] h1 .sticker { font-size: min(3.3rem, 14vw); }
+  html[data-text="200"] .btn { font-size: 1.6rem; padding-inline: 0.8em; }
+  html[data-text="200"] .text-2xl { font-size: calc(1.45rem * 1.5); }
+}
+html[data-text] :is(h1, h2, h3, p, dd, .btn) { overflow-wrap: anywhere; }
+html[data-text] :is(li, a) { overflow-wrap: anywhere; }
+html[data-text="200"] :is(main, footer, dialog) .whitespace-nowrap { white-space: normal; }
