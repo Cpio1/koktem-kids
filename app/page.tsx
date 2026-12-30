@@ -1,5 +1,4 @@
 import { clubs } from "@/data/clubs";
-import { documentsUrl } from "@/data/site";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { About } from "@/components/sections/About";
@@ -25,7 +24,7 @@ export default function Page() {
         <Parents />
         {clubs.length > 0 && <Clubs />}
         <Gallery />
-        {documentsUrl && <Documents />}
+        <Documents />
         <Contacts />
       </main>
       <Footer />

@@ -100,6 +100,7 @@ section:focus { outline: none; }
   .btn-light:hover { background: #fff; }
   .btn-sun { background: #ffd354; color: #153f37; }
   .btn-sun:hover { background: #ffdf82; }
+  .btn-soon, .btn-soon:is(:hover, :active) { background: #dcebd3; color: #3d5f57; cursor: not-allowed; transform: none; box-shadow: 0 3px 0 rgb(14 58 52 / 0.14); }
 
   /* Ряд кнопок: на телефоне компактнее, чтобы две помещались рядом. */
   .btn-row .btn { font-size: calc(clamp(0.9rem, 0.78rem + 0.5vw, 1rem) * var(--ts)); padding-inline: clamp(0.8em, 2vw, 1.05em); }

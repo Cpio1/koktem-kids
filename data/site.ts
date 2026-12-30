@@ -16,12 +16,12 @@ export const site = {
 
   /**
    * Ссылка на папку с документами (Google Drive или Cloud Mail.ru).
-   * Пока строка пустая, раздел «Құжаттар» и пункт меню скрыты.
+   * Пока строка пустая, в разделе «Құжаттар» вместо ссылки стоит неактивная кнопка «Жақында қолжетімді болады».
    */
   documentsUrl: "",
 } as const;
 
-export const documentsUrl: string = site.documentsUrl;
+export const documentsUrl: string = site.documentsUrl.trim();
 export const mapUrl = `https://2gis.kz/search/${encodeURIComponent(site.address)}`;
 
 export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
