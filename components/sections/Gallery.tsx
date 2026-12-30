@@ -12,9 +12,15 @@ import { media, type MediaItem } from "@/data/media";
 import { asset } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 
-const items = media.gallery;
+/* Пять снимков (3 + 2): два вертикальных встают в верхний ряд по краям, чтобы ряды были почти одной высоты. */
+function arrange(list: MediaItem[]) {
+  const tall = list.filter((x) => x.width < x.height);
+  const wide = list.filter((x) => x.width >= x.height);
+  return list.length === 5 && tall.length === 2 ? [tall[0], wide[0], tall[1], wide[1], wide[2]] : list;
+}
+const items = arrange(media.gallery);
 /* Очень узкие и очень широкие кадры ограничены, чтобы ряд оставался аккуратным. */
-const ratio = (x: MediaItem) => Math.min(2, Math.max(0.62, x.width / x.height));
+const ratio = (x: MediaItem) => Math.min(2, Math.max(0.56, x.width / x.height));
 const ribbons = ["#FF715B", "#78C960", "#FFD354", "#4BB4E6", "#F58CB0", "#FF9A45"];
 
 export function Thumb({ item, index, sizes }: { item: MediaItem; index: number; sizes: string }) {
@@ -47,7 +53,7 @@ function Album({ list, perRow, className, onOpen }: { list: MediaItem[]; perRow:
             return (
               <button key={n} type="button" onClick={() => onOpen(n)} style={{ flex: `${ratio(item)} 1 0`, aspectRatio: ratio(item) }}
                 className="framed relative min-w-0 bg-white p-1.5 shadow-md transition-transform duration-200 hover:scale-[1.02]">
-                <Thumb item={item} index={n} sizes="(min-width: 900px) 360px, 46vw" />
+                <Thumb item={item} index={n} sizes="(min-width: 900px) 480px, 60vw" />
                 <i aria-hidden className="shape !inset-auto !-top-2 !left-1/2 !h-4 !w-14 -translate-x-1/2 -rotate-3 opacity-90" style={{ background: ribbons[n % 6] }} />
               </button>
             );

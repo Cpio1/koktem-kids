@@ -1,7 +1,100 @@
 {
   "mainPage": null,
   "mainPage2": null,
-  "gallery": [],
+  "gallery": [
+    {
+      "type": "image",
+      "width": 4096,
+      "height": 2304,
+      "sources": [
+        {
+          "w": 480,
+          "src": "/images/_optimized/gallery-image1-jpeg-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/images/_optimized/gallery-image1-jpeg-960.webp"
+        },
+        {
+          "w": 1600,
+          "src": "/images/_optimized/gallery-image1-jpeg-1600.webp"
+        }
+      ],
+      "original": "images/gallery/image1.jpeg"
+    },
+    {
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sources": [
+        {
+          "w": 480,
+          "src": "/images/_optimized/gallery-image2-jpeg-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/images/_optimized/gallery-image2-jpeg-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/images/_optimized/gallery-image2-jpeg-1280.webp"
+        }
+      ],
+      "original": "images/gallery/image2.jpeg"
+    },
+    {
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "sources": [
+        {
+          "w": 480,
+          "src": "/images/_optimized/gallery-image3-jpeg-480.webp"
+        },
+        {
+          "w": 960,
+          "src": "/images/_optimized/gallery-image3-jpeg-960.webp"
+        },
+        {
+          "w": 1280,
+          "src": "/images/_optimized/gallery-image3-jpeg-1280.webp"
+        }
+      ],
+      "original": "images/gallery/image3.jpeg"
+    },
+    {
+      "type": "image",
+      "width": 720,
+      "height": 1280,
+      "sources": [
+        {
+          "w": 480,
+          "src": "/images/_optimized/gallery-image4-jpeg-480.webp"
+        },
+        {
+          "w": 720,
+          "src": "/images/_optimized/gallery-image4-jpeg-720.webp"
+        }
+      ],
+      "original": "images/gallery/image4.jpeg"
+    },
+    {
+      "type": "image",
+      "width": 777,
+      "height": 1046,
+      "sources": [
+        {
+          "w": 480,
+          "src": "/images/_optimized/gallery-image5-jpeg-480.webp"
+        },
+        {
+          "w": 777,
+          "src": "/images/_optimized/gallery-image5-jpeg-777.webp"
+        }
+      ],
+      "original": "images/gallery/image5.jpeg"
+    }
+  ],
   "food": [],
   "groups": {
     "balapan": null,
